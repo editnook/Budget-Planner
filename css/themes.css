@@ -1,0 +1,1415 @@
+/* ========================================================
+   APEX FINANCIAL OS • 5-SWATCH PASTEL LUXURY DESIGN SYSTEM
+   Master Palette:
+   - Mint / Seafoam:    #86E3CE
+   - Pistachio / Lime:  #D0E6A5
+   - Custard / Yellow:  #FFDD94
+   - Coral / Salmon:    #FA897B
+   - Lilac / Lavender:  #CCABDB
+   ======================================================== */
+
+:root, [data-theme="blush"], [data-theme="pastel"], [data-theme="slate"] {
+  --color-bg: #FAF8F5;
+  --color-card: #FFFFFF;
+  --color-card-hover: #FFF9F7;
+  --color-border: #F0EAE1;
+  --color-text: #2D2A2E;
+  --color-muted: #7D7280;
+  
+  /* 5 Master Swatch Colors */
+  --pastel-mint: #86E3CE;
+  --pastel-lime: #D0E6A5;
+  --pastel-yellow: #FFDD94;
+  --pastel-coral: #FA897B;
+  --pastel-lilac: #CCABDB;
+
+  /* Theme Tokens */
+  --color-primary: #FA897B;
+  --color-primary-hover: #E26D5C;
+  --color-secondary: #F4EFE6;
+  --color-accent: #86E3CE;
+  --color-rose: #FA897B;
+  --color-sage: #86E3CE;
+  --color-gold: #FFDD94;
+  --color-glow: rgba(250, 137, 123, 0.18);
+  --color-input-bg: #FFFFFF;
+  --color-dock-bg: #FFFFFF;
+
+  /* Swatch Gradients matching circular bottom row */
+  --grad-mint-lime: linear-gradient(135deg, #86E3CE 0%, #D0E6A5 100%);
+  --grad-lime-yellow: linear-gradient(135deg, #D0E6A5 0%, #FFDD94 100%);
+  --grad-yellow-coral: linear-gradient(135deg, #FFDD94 0%, #FA897B 100%);
+  --grad-coral-lilac: linear-gradient(135deg, #FA897B 0%, #CCABDB 100%);
+  --grad-lilac-mint: linear-gradient(135deg, #CCABDB 0%, #86E3CE 100%);
+}
+
+[data-theme="emerald"] {
+  --color-bg: #F4FAF7;
+  --color-card: #FFFFFF;
+  --color-card-hover: #EDF7F3;
+  --color-border: #D2EFE6;
+  --color-text: #172E27;
+  --color-muted: #4A6E63;
+  --color-primary: #38B89E;
+  --color-primary-hover: #269A82;
+  --color-secondary: #E3F8F2;
+  --color-accent: #86E3CE;
+  --color-rose: #FA897B;
+  --color-sage: #86E3CE;
+  --color-gold: #FFDD94;
+  --color-glow: rgba(134, 227, 206, 0.22);
+  --color-input-bg: #F8FCFA;
+  --color-dock-bg: #FFFFFF;
+}
+
+[data-theme="navy"] {
+  --color-bg: #F4F5FB;
+  --color-card: #FFFFFF;
+  --color-card-hover: #EBEEF9;
+  --color-border: #D8DFEE;
+  --color-text: #192742;
+  --color-muted: #536485;
+  --color-primary: #6B8FD6;
+  --color-primary-hover: #4F73B8;
+  --color-secondary: #E7EDFB;
+  --color-accent: #CCABDB;
+  --color-rose: #FA897B;
+  --color-sage: #86E3CE;
+  --color-gold: #FFDD94;
+  --color-glow: rgba(204, 171, 219, 0.20);
+  --color-input-bg: #F8F9FD;
+  --color-dock-bg: #FFFFFF;
+}
+
+[data-theme="midnight"], [data-theme="dark"] {
+  --color-bg: #12141A;
+  --color-card: #1A1D24;
+  --color-card-hover: #232731;
+  --color-border: #2C313E;
+  --color-text: #F8F9FA;
+  --color-muted: #9DA5B4;
+  --color-primary: #FA897B;
+  --color-primary-hover: #E26D5C;
+  --color-secondary: #232731;
+  --color-accent: #86E3CE;
+  --color-rose: #FA897B;
+  --color-sage: #86E3CE;
+  --color-gold: #FFDD94;
+  --color-glow: rgba(250, 137, 123, 0.26);
+  --color-input-bg: #222631;
+  --color-dock-bg: #1A1D24;
+}
+
+/* Ambient 5-Swatch Dreamy Background Aura */
+body {
+  background-color: #FAF8F5;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(134, 227, 206, 0.22) 0px, transparent 48%),
+    radial-gradient(at 100% 0%, rgba(204, 171, 219, 0.24) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, rgba(255, 221, 148, 0.16) 0px, transparent 52%),
+    radial-gradient(at 0% 100%, rgba(208, 230, 165, 0.20) 0px, transparent 48%),
+    radial-gradient(at 100% 100%, rgba(250, 137, 123, 0.22) 0px, transparent 48%);
+  background-attachment: fixed;
+  color: var(--color-text);
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.012em;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, .font-serif, .font-sans, button, input, select, textarea, svg text {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif !important;
+}
+
+h1, h2, h3, h4, .font-serif {
+  letter-spacing: -0.025em;
+}
+
+/* Clean Luxury Software Tabular Numbers (No Monospace Coding Font) */
+.font-mono, td.text-right, [id*="Display"], [id*="Total"], [id*="Balance"], [id*="Kpi"], [id*="kpi"], [id*="hud"] {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv01" 1;
+  letter-spacing: -0.02em;
+}
+
+select.appearance-none {
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  background-image: none !important;
+}
+
+/* Custom Minimalist Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted);
+}
+
+/* ========================================================
+   MODERN INLINE INPUT DOCK COMPONENTS
+   ======================================================== */
+.input-dock-card {
+  background-color: var(--color-dock-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: 1.25rem;
+  padding: 1.15rem 1.35rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+  position: relative;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.input-dock-card:hover {
+  border-color: #FA897B;
+}
+
+.dock-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+}
+
+.dock-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  background-color: #F4EFE6;
+  color: var(--color-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.dock-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.3rem;
+}
+
+.dock-input {
+  width: 100%;
+  padding: 0.5rem 0.8rem;
+  border-radius: 0.65rem;
+  background-color: var(--color-input-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: 0.82rem;
+  font-weight: 500;
+  outline: none;
+  transition: all 0.2s ease;
+}
+.dock-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-glow);
+}
+
+.btn-dock-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: 0.65rem;
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(250, 137, 123, 0.30);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.btn-dock-submit:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(250, 137, 123, 0.40);
+}
+.btn-dock-submit:active {
+  transform: translateY(0);
+}
+
+/* Minimalist Clean Button */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  font-weight: 700;
+  border-radius: 9999px;
+  box-shadow: 0 2px 8px rgba(250, 137, 123, 0.28);
+  transition: all 0.2s ease;
+}
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(250, 137, 123, 0.38);
+}
+
+/* Animations */
+.pulse-glow {
+  box-shadow: 0 0 20px var(--color-glow);
+}
+
+.challenge-day {
+  transition: all 0.2s ease;
+}
+.challenge-day:hover {
+  transform: translateY(-1px);
+}
+.challenge-day.completed {
+  background-color: #86E3CE;
+  color: #172E27;
+  font-weight: 800;
+  border-color: transparent;
+  box-shadow: 0 2px 8px rgba(134, 227, 206, 0.35);
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .no-print, header, aside, .floating-btn, .input-dock-card {
+    display: none !important;
+  }
+  .print-page {
+    box-shadow: none !important;
+    border: none !important;
+    width: 100% !important;
+  }
+}
+
+/* ========================================================
+   5-SWATCH PASTEL BESTSELLER COMPONENT STYLES
+   ======================================================== */
+.bg-blush-hero {
+  background: #FFFFFF;
+  border: 1.5px solid #EFE4EA;
+  border-radius: 26px;
+  box-shadow: 0 12px 32px -8px rgba(61, 20, 40, 0.06), 0 2px 6px rgba(0, 0, 0, 0.02);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.bg-blush-hero:hover {
+  box-shadow: 0 16px 38px -8px rgba(250, 137, 123, 0.14);
+  border-color: #F4B3A9;
+}
+
+.bg-blush-glass {
+  background: #FBF7F9;
+  border: 1.5px solid #EFE4EA;
+}
+
+.card-pic2 {
+  background: #FFFFFF;
+  border: 1.5px solid #EFE4EA;
+  border-radius: 26px;
+  box-shadow: 0 12px 32px -8px rgba(61, 20, 40, 0.06), 0 2px 6px rgba(0, 0, 0, 0.02);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-pic2:hover {
+  box-shadow: 0 16px 38px -8px rgba(250, 137, 123, 0.14);
+  border-color: #F4B3A9;
+  transform: translateY(-1px);
+}
+
+.calm-pill-mint {
+  background: #EBFBF6;
+  border: 1.5px solid #86E3CE;
+}
+.calm-pill-gold {
+  background: #FFF8E6;
+  border: 1.5px solid #FFDD94;
+}
+.quick-answer-well {
+  background: #F9F5F7;
+  border: 1.5px solid #EFE4EA;
+}
+
+/* 4 Pastel Micro-Cards matching 5 Swatches */
+.micro-card-peach {
+  background: linear-gradient(180deg, #FFFDF7 0%, #FFF4DD 100%);
+  border: 1.5px solid #FFDD94;
+  border-radius: 20px;
+  box-shadow: 0 4px 16px -2px rgba(255, 221, 148, 0.25);
+}
+.micro-card-lavender {
+  background: linear-gradient(180deg, #FCFAFE 0%, #F3ECF9 100%);
+  border: 1.5px solid #CCABDB;
+  border-radius: 20px;
+  box-shadow: 0 4px 16px -2px rgba(204, 171, 219, 0.25);
+}
+.micro-card-mint {
+  background: linear-gradient(180deg, #F5FDFB 0%, #E1F8F2 100%);
+  border: 1.5px solid #86E3CE;
+  border-radius: 20px;
+  box-shadow: 0 4px 16px -2px rgba(134, 227, 206, 0.25);
+}
+.micro-card-rose {
+  background: linear-gradient(180deg, #FFF8F7 0%, #FEE8E5 100%);
+  border: 1.5px solid #FA897B;
+  border-radius: 20px;
+  box-shadow: 0 4px 16px -2px rgba(250, 137, 123, 0.25);
+}
+
+.btn-pay-pink {
+  background-color: #FA897B;
+  color: #FFFFFF;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 16px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(250, 137, 123, 0.32);
+}
+.btn-pay-pink:hover {
+  background-color: #E26D5C;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(250, 137, 123, 0.42);
+}
+
+.sidebar-category-header {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #A098A3;
+  padding: 0.2rem 0.65rem 0.2rem 0.65rem;
+  display: block;
+}
+
+.sidebar-group-sep {
+  border-top: 1px solid rgba(244, 179, 169, 0.28);
+  padding-top: 0.55rem;
+}
+
+.sidebar-brand-square {
+  background-color: #FA897B;
+  border: 1.5px solid #F27566;
+  box-shadow: 0 3px 10px rgba(250, 137, 123, 0.22);
+}
+
+.sidebar-brand-row {
+  padding: 0.45rem 0.4rem 0.85rem 0.4rem;
+  margin-bottom: 0.65rem;
+  border-bottom: 1px solid #F4E1E7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sidebar-footer-rect {
+  background-color: #FFFFFF;
+  border: 1.5px solid #F2DDE4;
+  border-radius: 16px;
+  box-shadow: 0 3px 12px rgba(142, 40, 86, 0.04);
+}
+
+#globalSearchPopover {
+  box-shadow: 0 20px 50px -12px rgba(61, 20, 40, 0.18), 0 0 0 1px rgba(252, 231, 243, 0.9);
+}
+
+.search-result-row {
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+.search-result-row:hover,
+.search-result-row.active-kb {
+  background-color: #FFF5F7;
+}
+
+@media (max-height: 820px) {
+  .sidebar-brand-row {
+    padding: 0.2rem 0.35rem 0.45rem 0.35rem;
+    margin-bottom: 0.35rem;
+  }
+  #sidebarNav {
+    gap: 0.35rem !important;
+  }
+  #sidebarNav > div + div {
+    margin-top: 0.35rem !important;
+  }
+  .sidebar-group-sep {
+    padding-top: 0.25rem;
+  }
+  .sidebar-pic2-btn {
+    padding: 0.25rem 0.7rem !important;
+    font-size: 12px !important;
+  }
+  .sidebar-footer-pulse,
+  .sidebar-footer-sub {
+    display: none;
+  }
+  .sidebar-footer-rect {
+    padding: 0.5rem 0.75rem !important;
+  }
+}
+
+.sidebar-pic2-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.46rem 0.82rem;
+  border-radius: 11px;
+  font-size: 13px;
+  line-height: 1.25;
+  font-weight: 600;
+  color: #5E5661;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+.sidebar-pic2-btn svg {
+  flex-shrink: 0;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+.sidebar-pic2-btn:hover {
+  background-color: #FFF5F3;
+  color: #FA897B;
+}
+.sidebar-pic2-btn:hover svg:not(.sidebar-chevron) {
+  transform: translateX(1px);
+}
+.sidebar-pic2-btn.active {
+  background-color: #FFFFFF;
+  color: #D45A48;
+  font-weight: 800;
+  box-shadow: 0 3px 12px rgba(250, 137, 123, 0.14);
+  border: 1.5px solid #F0EAE1;
+}
+
+.sidebar-chevron {
+  color: #B4A2B0;
+  transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s ease;
+}
+.sidebar-pic2-btn.is-open .sidebar-chevron,
+.sidebar-pic2-btn.active .sidebar-chevron {
+  color: #D45A48;
+}
+.sidebar-pic2-btn.is-open .sidebar-chevron {
+  transform: rotate(90deg);
+}
+
+.sidebar-sublist {
+  border-left: 1.5px solid #F0D6DF;
+  margin-left: 1.12rem;
+  padding-left: 0.55rem;
+  margin-top: 0.2rem;
+  margin-bottom: 0.3rem;
+}
+
+.sidebar-subbtn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.34rem 0.55rem;
+  border-radius: 9px;
+  font-size: 11.5px;
+  line-height: 1.25;
+  font-weight: 600;
+  color: #756A75;
+  border: 1px solid transparent;
+  transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  text-align: left;
+}
+.sidebar-subbtn:hover {
+  background-color: #FFF0F3;
+  color: #D45A48;
+}
+.sidebar-subbtn.active {
+  background-color: #FFFFFF;
+  color: #D45A48;
+  font-weight: 800;
+  border-color: #F3E1E7;
+  box-shadow: 0 2px 8px rgba(250, 137, 123, 0.12);
+}
+.sidebar-subdot {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: transparent;
+  flex-shrink: 0;
+  transition: all 0.16s ease;
+}
+.sidebar-subbtn.active .sidebar-subdot {
+  background-color: #FA897B;
+}
+
+/* Swatch Utility Pills */
+.pill-mint { background: #E5F9F4; color: #1D7A65; border: 1px solid #86E3CE; }
+.pill-lime { background: #F3FAE8; color: #4E6E1A; border: 1px solid #D0E6A5; }
+.pill-yellow { background: #FFF9EB; color: #946505; border: 1px solid #FFDD94; }
+.pill-coral { background: #FEEFEA; color: #A6382A; border: 1px solid #FA897B; }
+.pill-lilac { background: #F7F1FB; color: #633975; border: 1px solid #CCABDB; }
+
+/* ========================================================
+   OBSIDIAN LUXURY PASTEL DARK MODE ENGINE
+   Seamlessly flips all Pic 2 cards, sidebars, modals and text
+   ======================================================== */
+[data-theme="dark"], html.dark, body.dark {
+  --color-bg: #12141A;
+  --color-card: #1A1D24;
+  --color-card-hover: #232731;
+  --color-border: #2C313E;
+  --color-text: #F8F9FA;
+  --color-muted: #9DA5B4;
+  --color-input-bg: #222631;
+  --color-secondary: #232731;
+  background-color: #12141A !important;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(134, 227, 206, 0.08) 0px, transparent 48%),
+    radial-gradient(at 100% 0%, rgba(204, 171, 219, 0.09) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(250, 137, 123, 0.08) 0px, transparent 48%) !important;
+  color: #F8F9FA !important;
+}
+
+html.dark .bg-\[\#FAF8F5\],
+html.dark .bg-\[\#FFFDF7\],
+html.dark .bg-\[\#FFF9F5\] {
+  background-color: #12141A !important;
+}
+
+html.dark header,
+html.dark .bg-\[\#FFF5F7\]\/95 {
+  background-color: rgba(21, 24, 32, 0.94) !important;
+  border-color: #2C313E !important;
+}
+
+html.dark .card-pic2,
+html.dark .bg-aura-card {
+  background: #1A1D24 !important;
+  border-color: #2D3342 !important;
+  box-shadow: 0 10px 30px -4px rgba(0, 0, 0, 0.45) !important;
+  color: #F8F9FA !important;
+}
+
+html.dark .bg-white {
+  background-color: #1A1D24 !important;
+}
+
+html.dark .bg-\[\#FFF5F7\],
+html.dark .bg-\[\#FFF0F4\],
+html.dark .bg-aura-cream {
+  background-color: #232731 !important;
+}
+
+html.dark .hover\:bg-\[\#FFF5F7\]:hover,
+html.dark .hover\:bg-\[\#FFF0F4\]:hover {
+  background-color: #2A2F3D !important;
+}
+
+html.dark .text-\[\#3D1428\],
+html.dark .text-\[\#8E2856\],
+html.dark .text-aura-text {
+  color: #F8F9FA !important;
+}
+
+html.dark .text-\[\#855B6E\],
+html.dark .text-\[\#A88597\],
+html.dark .text-\[\#6E4E5F\],
+html.dark .text-aura-muted {
+  color: #9DA5B4 !important;
+}
+
+html.dark .border-\[\#FCE7F3\],
+html.dark .border-\[\#FCE7F3\]\/70,
+html.dark .border-aura-border,
+html.dark .divide-\[\#FCE7F3\]\/70 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #2D3342 !important;
+}
+
+html.dark #mainSidebar {
+  background-color: #151820 !important;
+  border-color: #232731 !important;
+}
+
+html.dark #mainSidebar > div {
+  background-color: #151820 !important;
+  border-color: #232731 !important;
+}
+
+html.dark .sidebar-pic2-btn {
+  color: #9DA5B4 !important;
+}
+
+html.dark .sidebar-pic2-btn:hover {
+  background-color: #232731 !important;
+  color: #FA897B !important;
+}
+
+html.dark .sidebar-pic2-btn.active {
+  background-color: #222733 !important;
+  color: #FA897B !important;
+  border-color: #384254 !important;
+}
+
+html.dark .sidebar-sublist {
+  border-left-color: #2D3342 !important;
+}
+
+html.dark .sidebar-subbtn {
+  color: #8E97A6 !important;
+}
+
+html.dark .sidebar-subbtn:hover {
+  background-color: #202531 !important;
+  color: #FA897B !important;
+}
+
+html.dark .sidebar-subbtn.active {
+  background-color: #222733 !important;
+  color: #FA897B !important;
+  border-color: #384254 !important;
+}
+
+/* Global Dark Mode High-Contrast Text Fixes */
+html.dark .text-\[\#3D1428\],
+html.dark .text-slate-900,
+html.dark .text-slate-800,
+html.dark .text-gray-900,
+html.dark .text-gray-800 {
+  color: #F3F4F6 !important;
+}
+
+html.dark .text-\[\#6E4E5F\],
+html.dark .text-\[\#855B6E\],
+html.dark .text-\[\#7D717C\],
+html.dark .text-\[\#8A7D88\],
+html.dark .text-\[\#9C7D8D\],
+html.dark .text-\[\#A88597\],
+html.dark .text-\[\#A098A3\],
+html.dark .text-slate-700,
+html.dark .text-slate-600 {
+  color: #A6B0C2 !important;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea,
+html.dark .dock-input {
+  background-color: #222631 !important;
+  border-color: #32394A !important;
+  color: #F3F4F6 !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #7D8799 !important;
+}
+
+html.dark table th {
+  color: #A6B0C2 !important;
+  border-color: #2D3342 !important;
+}
+
+html.dark table td {
+  color: #E5E7EB !important;
+  border-color: #262B38 !important;
+}
+
+/* Keep solid pastel KPI cards readable in Dark Mode */
+html.dark .kpi-solid-yellow *,
+html.dark .kpi-solid-lilac *,
+html.dark .kpi-solid-mint * {
+  color: #23151B !important;
+}
+html.dark .kpi-solid-coral * {
+  color: #FFFFFF !important;
+}
+
+/* Deep Obsidian Card & Translucent Jewel-Toned Badges for Dark Mode */
+html.dark .card-pic2,
+html.dark .bg-aura-card {
+  background: #181B23 !important;
+  border-color: #2B3242 !important;
+}
+
+html.dark .bg-\[\#E5F9F4\],
+html.dark .bg-emerald-100,
+html.dark .bg-emerald-50 {
+  background-color: rgba(134, 227, 206, 0.14) !important;
+  border-color: rgba(134, 227, 206, 0.3) !important;
+  color: #86E3CE !important;
+}
+
+html.dark .bg-\[\#F3FAE8\] {
+  background-color: rgba(208, 230, 165, 0.14) !important;
+  border-color: rgba(208, 230, 165, 0.3) !important;
+  color: #D0E6A5 !important;
+}
+
+html.dark .bg-\[\#FFE4E0\],
+html.dark .bg-rose-100,
+html.dark .bg-rose-50 {
+  background-color: rgba(250, 137, 123, 0.16) !important;
+  border-color: rgba(250, 137, 123, 0.32) !important;
+  color: #FA897B !important;
+}
+
+html.dark .bg-\[\#FFF9EB\],
+html.dark .bg-amber-100,
+html.dark .bg-amber-50 {
+  background-color: rgba(255, 221, 148, 0.15) !important;
+  border-color: rgba(255, 221, 148, 0.3) !important;
+  color: #FFDD94 !important;
+}
+
+html.dark .bg-blue-100,
+html.dark .bg-blue-50 {
+  background-color: rgba(147, 197, 253, 0.14) !important;
+  border-color: rgba(147, 197, 253, 0.28) !important;
+  color: #93C5FD !important;
+}
+
+/* Darken bright light-mode ring tracks & chart gridlines */
+html.dark #dashBudgetRingsGrid svg circle:first-child {
+  stroke: #262C3A !important;
+}
+
+html.dark #cashFlowChartSvg line[stroke="#F3E6EB"],
+html.dark #cashFlowChartSvg line[stroke="#FCE7F3"] {
+  stroke: #282E3D !important;
+}
+
+html.dark #dashSpendingLegend > div,
+html.dark .border-\[\#FFF0F4\],
+html.dark .border-\[\#F6E4EA\] {
+  border-color: #262C3A !important;
+}
+
+/* Stay on track & quote card dark flat polish */
+html.dark .micro-card-peach,
+html.dark [class*="from-[#FFF5F7]"],
+html.dark [class*="from-[#FCE7F3]"] {
+  background: #181B23 !important;
+  background-image: none !important;
+  border-color: #2B3242 !important;
+}
+
+/* Fix light badge text inside emerald/mint/coral pills in Dark Mode */
+html.dark .text-\[\#1D7A65\],
+html.dark .text-emerald-700,
+html.dark .text-emerald-800 {
+  color: #86E3CE !important;
+}
+html.dark .text-\[\#4E6E1A\] {
+  color: #D0E6A5 !important;
+}
+html.dark .text-\[\#946505\] {
+  color: #FFDD94 !important;
+}
+html.dark .text-\[\#C84A3A\],
+html.dark .text-rose-700 {
+  color: #FA897B !important;
+}
+html.dark .text-\[\#8E2856\] {
+  color: #F4A7B9 !important;
+}
+
+/* Comprehensive Dark Mode Fixes for Docks, Tables, Badges & Calendar */
+html.dark .dock-badge {
+  background-color: rgba(250, 137, 123, 0.16) !important;
+  color: #FA897B !important;
+  border: 1px solid rgba(250, 137, 123, 0.32) !important;
+}
+
+/* Light hex cards & rows across Monthly Budget, Expenses & Envelopes */
+html.dark .bg-\[\#FFF8E6\] {
+  background-color: rgba(255, 221, 148, 0.12) !important;
+  border-color: rgba(255, 221, 148, 0.28) !important;
+}
+html.dark .bg-\[\#EBFBF6\] {
+  background-color: rgba(134, 227, 206, 0.12) !important;
+  border-color: rgba(134, 227, 206, 0.28) !important;
+}
+html.dark .bg-\[\#F5EFF9\] {
+  background-color: rgba(204, 171, 219, 0.13) !important;
+  border-color: rgba(204, 171, 219, 0.28) !important;
+}
+html.dark .bg-\[\#FFFCFD\],
+html.dark .bg-\[\#FAFEFC\],
+html.dark .bg-\[\#FFF7F5\],
+html.dark .bg-\[\#FFF9FA\],
+html.dark .bg-\[\#FFFDFB\],
+html.dark .bg-\[\#F8F3F5\],
+html.dark .bg-white\/80,
+html.dark .bg-white\/90 {
+  background-color: #1D212C !important;
+}
+
+html.dark .text-\[\#7A6642\] { color: #FFDD94 !important; }
+html.dark .text-\[\#6E4E7E\] { color: #CCABDB !important; }
+
+/* Bill Radar Due Soon rows, Bill Calendar cells & Light Tailwind Badges */
+html.dark .bg-rose-50\/50,
+html.dark .bg-rose-50\/40,
+html.dark .bg-rose-50\/30,
+html.dark tr.bg-rose-50,
+html.dark div.bg-rose-50 {
+  background-color: rgba(250, 137, 123, 0.11) !important;
+}
+
+html.dark .bg-slate-100,
+html.dark .bg-gray-100,
+html.dark .bg-zinc-100 {
+  background-color: #252B38 !important;
+  color: #CBD5E1 !important;
+}
+html.dark .bg-purple-100,
+html.dark .bg-purple-50,
+html.dark .bg-violet-100,
+html.dark .bg-violet-50 {
+  background-color: rgba(204, 171, 219, 0.16) !important;
+  color: #D8B4FE !important;
+}
+html.dark .bg-pink-100,
+html.dark .bg-pink-50 {
+  background-color: rgba(244, 114, 182, 0.15) !important;
+  color: #F9A8D4 !important;
+}
+html.dark .bg-teal-100,
+html.dark .bg-teal-50 {
+  background-color: rgba(134, 227, 206, 0.15) !important;
+  color: #5EEAD4 !important;
+}
+html.dark .bg-indigo-100,
+html.dark .bg-indigo-50 {
+  background-color: rgba(129, 140, 248, 0.16) !important;
+  color: #A5B4FC !important;
+}
+
+/* Soften light borders & dividers in Dark Mode (no harsh white outlines) */
+html.dark .border-\[\#F2DDE4\],
+html.dark .border-\[\#FCE7F3\],
+html.dark .border-\[\#FBCFE8\],
+html.dark .border-\[\#EFE4EA\],
+html.dark .border-rose-200,
+html.dark .border-rose-300 {
+  border-color: #2B3242 !important;
+}
+
+html.dark [class*="hover\:bg-\[\#FFF"]:hover {
+  background-color: #232836 !important;
+}
+
+/* Fix remaining forms, step pills, /50 variants, Debt cards & checkboxes in Dark Mode */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark input[type="checkbox"],
+html.dark input[type="radio"] {
+  accent-color: #FA897B;
+}
+
+html.dark .bg-\[\#FFF9FB\],
+html.dark .bg-\[\#FFFDF7\],
+html.dark .bg-\[\#FBF9FA\] {
+  background-color: #1D212C !important;
+  border-color: #2B3242 !important;
+}
+
+html.dark .bg-\[\#F5F0FA\],
+html.dark .bg-purple-50\/50,
+html.dark .bg-purple-50\/40 {
+  background-color: rgba(204, 171, 219, 0.14) !important;
+  border-color: rgba(204, 171, 219, 0.30) !important;
+}
+html.dark .bg-\[\#F5F0FA\].text-\[\#6B4C8C\],
+html.dark .text-\[\#6B4C8C\] {
+  color: #D8B4FE !important;
+}
+
+html.dark .bg-emerald-50\/50,
+html.dark .bg-emerald-50\/40,
+html.dark [class*="from-emerald-50"] {
+  background: rgba(134, 227, 206, 0.11) !important;
+  background-image: none !important;
+  border-color: rgba(134, 227, 206, 0.28) !important;
+}
+
+html.dark .bg-amber-50\/50,
+html.dark .bg-amber-50\/40,
+html.dark [class*="from-amber-50"] {
+  background: rgba(255, 221, 148, 0.11) !important;
+  background-image: none !important;
+  border-color: rgba(255, 221, 148, 0.28) !important;
+}
+
+html.dark [class*="from-rose-50"],
+html.dark [class*="from-purple-50"] {
+  background: rgba(250, 137, 123, 0.10) !important;
+  background-image: none !important;
+  border-color: rgba(250, 137, 123, 0.26) !important;
+}
+
+html.dark .bg-rose-50\/50,
+html.dark .bg-rose-50\/40,
+html.dark .bg-rose-50\/30,
+html.dark tr.bg-rose-50,
+html.dark div.bg-rose-50 {
+  background-color: #211B24 !important;
+}
+
+html.dark .border-purple-200,
+html.dark .border-emerald-200,
+html.dark .border-amber-200,
+html.dark .border-blue-200 {
+  border-color: #32394D !important;
+}
+
+html.dark input[type="range"] {
+  background-color: #2A303E !important;
+  accent-color: #FA897B;
+}
+
+html.dark .sidebar-chevron {
+  color: #6B7280;
+}
+
+html.dark .sidebar-pic2-btn.is-open .sidebar-chevron,
+html.dark .sidebar-pic2-btn.active .sidebar-chevron {
+  color: #FA897B;
+}
+
+html.dark .sidebar-group-sep {
+  border-top-color: #232731 !important;
+}
+
+html.dark .sidebar-brand-square {
+  background-color: #FA897B !important;
+  border-color: #E07062 !important;
+}
+
+html.dark .sidebar-brand-row {
+  border-bottom-color: #232731 !important;
+}
+
+html.dark .sidebar-footer-rect {
+  background-color: #1D212C !important;
+  border-color: #2D3342 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+}
+
+html.dark #globalSearchPopover {
+  background-color: #1A1D24 !important;
+  border-color: #2D3342 !important;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5) !important;
+}
+
+html.dark #globalSearchPopover .bg-\[\#FFF9FA\] {
+  background-color: #222733 !important;
+}
+
+html.dark .search-result-row:hover,
+html.dark .search-result-row.active-kb {
+  background-color: #232731 !important;
+}
+
+html.dark .sidebar-footer-rect .border-\[\#F6E4EA\],
+html.dark .sidebar-footer-rect .border-\[\#F2DDE4\] {
+  border-color: #2D3342 !important;
+}
+
+html.dark .sidebar-footer-rect .bg-\[\#F6E4EA\] {
+  background-color: #2A303E !important;
+}
+
+html.dark .sidebar-footer-sub p:last-child {
+  color: #9DA5B4 !important;
+}
+
+html.dark .micro-card-peach {
+  background: linear-gradient(180deg, #26221A 0%, #1F1B12 100%) !important;
+  border-color: #5C4B2E !important;
+  box-shadow: 0 4px 16px -2px rgba(255, 221, 148, 0.08) !important;
+}
+
+html.dark .micro-card-lavender {
+  background: linear-gradient(180deg, #24202B 0%, #1A1722 100%) !important;
+  border-color: #4F405E !important;
+  box-shadow: 0 4px 16px -2px rgba(204, 171, 219, 0.08) !important;
+}
+
+html.dark .micro-card-mint {
+  background: linear-gradient(180deg, #1A2623 0%, #131E1B 100%) !important;
+  border-color: #315C51 !important;
+  box-shadow: 0 4px 16px -2px rgba(134, 227, 206, 0.08) !important;
+}
+
+html.dark .micro-card-rose,
+html.dark .micro-card-coral {
+  background: linear-gradient(180deg, #291C1B 0%, #1F1413 100%) !important;
+  border-color: #5E3935 !important;
+  box-shadow: 0 4px 16px -2px rgba(250, 137, 123, 0.08) !important;
+}
+
+html.dark .stay-on-track-card {
+  background: linear-gradient(135deg, #24202B 0%, #261E22 60%, #1E242B 100%) !important;
+  border-color: #4F405E !important;
+}
+
+html.dark .input-dock-card {
+  background: #1A1D24 !important;
+  border-color: #2D3342 !important;
+}
+
+html.dark .dock-input {
+  background-color: #222631 !important;
+  border-color: #2D3342 !important;
+  color: #F8F9FA !important;
+}
+
+html.dark select,
+html.dark input,
+html.dark textarea {
+  background-color: #222631 !important;
+  border-color: #2D3342 !important;
+  color: #F8F9FA !important;
+}
+
+html.dark #dateScopePopover {
+  background-color: #1A1D24 !important;
+  border-color: #2D3342 !important;
+  color: #F8F9FA !important;
+}
+
+html.dark .month-pill {
+  background-color: #222631 !important;
+  color: #9DA5B4 !important;
+}
+
+html.dark .month-pill:hover {
+  background-color: #FA897B !important;
+  color: #FFFFFF !important;
+}
+
+html.dark svg text[fill="#3D1428"] {
+  fill: #F8F9FA !important;
+}
+
+html.dark .bg-blush-hero {
+  background: #1A1D24 !important;
+  border-color: #2A2F3D !important;
+  box-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.55) !important;
+}
+html.dark .hero-stat-yellow {
+  background: #262115 !important;
+  border-color: #5C4B24 !important;
+}
+html.dark .hero-stat-mint {
+  background: #152520 !important;
+  border-color: #26594C !important;
+}
+html.dark .hero-stat-lilac {
+  background: #231D2B !important;
+  border-color: #4B3A5E !important;
+}
+html.dark .hero-wallet-box {
+  background: #222631 !important;
+  border-color: #32394A !important;
+}
+html.dark .hero-pill-chip {
+  background: #222631 !important;
+  border-color: #32394A !important;
+  color: #E2E8F0 !important;
+}
+html.dark #quickAnswerValue {
+  background: #1A1D24 !important;
+  border-color: #32394A !important;
+  color: #F8F9FA !important;
+}
+html.dark #calmScoreBadge {
+  background: #152520 !important;
+  border-color: #26594C !important;
+  color: #86E3CE !important;
+}
+html.dark .text-\[\#7A6642\],
+html.dark .text-\[\#6E4E7E\],
+html.dark .text-\[\#5E6D68\] {
+  color: #CBD5E1 !important;
+}
+
+html.dark .calm-pill-mint {
+  background: #152520 !important;
+  border-color: #26594C !important;
+}
+
+html.dark .calm-pill-gold {
+  background: #262115 !important;
+  border-color: #5C4B24 !important;
+}
+
+html.dark .quick-answer-well {
+  background: #222631 !important;
+  border-color: #2E3443 !important;
+}
+
+html.dark #topDateScopeBtn,
+html.dark #topCurrencyBtn,
+html.dark #headerThemeToggleBtn,
+html.dark #topbarBellBtn,
+html.dark #currencyPopover {
+  background-color: #222631 !important;
+  border-color: #32394A !important;
+  color: #F8F9FA !important;
+}
+
+html.dark #currencyPopover button:hover {
+  background-color: #2C3344 !important;
+}
+
+/* Prevent laggy color transitions when toggling Dark/Light mode */
+#topDateScopeBtn, #topCurrencyBtn, #headerThemeToggleBtn, #topbarBellBtn, .sidebar-pic2-btn, .card-pic2 {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.15s ease !important;
+}
+
+/* ========================================================
+   TEACHER-OS INSPIRED WELCOME PHOTO BANNER & SUN/MOON PILL
+   ======================================================== */
+.welcome-photo-banner {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  min-height: 204px;
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #F4DCE3;
+  box-shadow: 0 12px 32px -6px rgba(61, 20, 40, 0.06), 0 2px 6px rgba(0, 0, 0, 0.015);
+  background-color: #FFF5F7;
+  background-image: url('../assets/welcome-banner.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: right 68%;
+}
+
+.welcome-photo-overlay {
+  width: 100%;
+  min-height: 204px;
+  display: flex;
+  align-items: center;
+  padding: 1.4rem 1.85rem;
+  background: linear-gradient(90deg, rgba(255, 245, 247, 0.72) 0%, rgba(255, 245, 247, 0.42) 34%, rgba(255, 245, 247, 0) 58%, rgba(255, 245, 247, 0) 100%);
+}
+
+html.dark .welcome-photo-banner {
+  border-color: #2D3342 !important;
+  background-color: #161922 !important;
+  box-shadow: 0 12px 32px -6px rgba(0, 0, 0, 0.45) !important;
+}
+
+html.dark .welcome-photo-overlay {
+  background: linear-gradient(90deg, rgba(22, 25, 34, 0.88) 0%, rgba(22, 25, 34, 0.72) 42%, rgba(22, 25, 34, 0.25) 68%, rgba(22, 25, 34, 0.08) 100%) !important;
+}
+
+html.dark .welcome-date-pill {
+  background-color: rgba(34, 38, 49, 0.85) !important;
+  border-color: #384052 !important;
+  color: #F8F9FA !important;
+}
+
+.theme-pill-switch {
+  display: inline-flex;
+  align-items: center;
+  background: #FFFFFF;
+  border: 1px solid #FCE7F3;
+  border-radius: 9999px;
+  padding: 3px;
+  gap: 2px;
+  box-shadow: 0 1px 3px rgba(61, 20, 40, 0.05);
+  cursor: pointer;
+}
+
+.theme-pill-slot {
+  width: 30px;
+  height: 28px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  transition: background-color 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+}
+
+.theme-pill-slot.sun-active {
+  background: #FFF4DD;
+  box-shadow: 0 1px 4px rgba(245, 158, 11, 0.25);
+}
+
+.theme-pill-slot.moon-slot {
+  color: #6E5D75;
+  opacity: 0.72;
+}
+
+html.dark .theme-pill-switch {
+  background: #1A1D24 !important;
+  border-color: #32394A !important;
+}
+
+html.dark .theme-pill-slot.sun-active {
+  background: transparent !important;
+  box-shadow: none !important;
+  opacity: 0.65;
+}
+
+html.dark .theme-pill-slot.moon-slot {
+  background: #0F172A !important;
+  color: #F8FAFC !important;
+  opacity: 1 !important;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.45) !important;
+}
+
+html.dark #topSearchBox {
+  background-color: #222631 !important;
+  border-color: #32394A !important;
+}
+
+html.dark #topGlobalSearchInput {
+  background-color: transparent !important;
+  color: #F8F9FA !important;
+}
+
+/* ========================================================
+   SOLID COMPLETE SWATCH KPI CARDS (NO GRADIENT SHADE)
+   Matches 5-Swatch Pie Chart Colors Cleanly
+   ======================================================== */
+.kpi-solid-yellow {
+  background: #FFDD94 !important;
+  border: 1.5px solid #F2C76B !important;
+  border-radius: 22px;
+  box-shadow: 0 8px 22px -6px rgba(242, 199, 107, 0.45);
+}
+.kpi-solid-lilac {
+  background: #CCABDB !important;
+  border: 1.5px solid #B790CA !important;
+  border-radius: 22px;
+  box-shadow: 0 8px 22px -6px rgba(183, 144, 202, 0.42);
+}
+.kpi-solid-mint {
+  background: #86E3CE !important;
+  border: 1.5px solid #67D3BA !important;
+  border-radius: 22px;
+  box-shadow: 0 8px 22px -6px rgba(103, 211, 186, 0.42);
+}
+.kpi-solid-coral {
+  background: #FA897B !important;
+  border: 1.5px solid #E96D5E !important;
+  border-radius: 22px;
+  box-shadow: 0 8px 22px -6px rgba(233, 109, 94, 0.42);
+}
+
+html.dark .kpi-solid-yellow {
+  background: #D9B467 !important;
+  border-color: #F2C76B !important;
+}
+html.dark .kpi-solid-lilac {
+  background: #A985BC !important;
+  border-color: #CCABDB !important;
+}
+html.dark .kpi-solid-mint {
+  background: #5FC5AE !important;
+  border-color: #86E3CE !important;
+}
+html.dark .kpi-solid-coral {
+  background: #E06B5E !important;
+  border-color: #FA897B !important;
+}
+html.dark .kpi-solid-yellow .kpi-text-dark,
+html.dark .kpi-solid-lilac .kpi-text-dark,
+html.dark .kpi-solid-mint .kpi-text-dark {
+  color: #1A121B !important;
+}
+/* ========================================================
+   CROSS-DEVICE RESPONSIVE LAYER (MOBILE, TABLET, DESKTOP)
+   ======================================================== */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img, svg, canvas {
+  max-width: 100%;
+}
+
+/* Smooth horizontal touch scroll for wide data tables */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Tablet & Small Laptop (<= 1024px) */
+@media (max-width: 1024px) {
+  #topSearchWrapper {
+    max-width: 100% !important;
+  }
+  .welcome-photo-banner {
+    min-height: 120px !important;
+  }
+}
+
+/* Mobile Phones (<= 640px) */
+@media (max-width: 640px) {
+  header {
+    padding: 0.65rem 0.85rem !important;
+  }
+  #topSearchWrapper {
+    min-width: 0 !important;
+    width: 100% !important;
+    flex-basis: 100% !important;
+  }
+  #globalSearchPopover {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: calc(100vw - 1.5rem) !important;
+  }
+  #topDateScopeBtn,
+  #topCurrencyBtn {
+    padding-left: 0.65rem !important;
+    padding-right: 0.65rem !important;
+    font-size: 11px !important;
+    height: 34px !important;
+  }
+  .card-pic2,
+  .input-dock-card {
+    padding: 0.95rem !important;
+    border-radius: 16px !important;
+  }
+  .dock-input,
+  .btn-dock-submit,
+  select,
+  input[type="text"],
+  input[type="number"],
+  input[type="date"] {
+    min-height: 40px;
+    font-size: 14px !important;
+  }
+  .kpi-solid-yellow,
+  .kpi-solid-lilac,
+  .kpi-solid-mint,
+  .kpi-solid-coral {
+    padding: 0.85rem !important;
+    min-height: 92px !important;
+  }
+  /* Ensure modals never clip off-screen on mobile */
+  [id$="Modal"] > div {
+    max-width: 95vw !important;
+    max-height: 90vh !important;
+    overflow-y: auto !important;
+  }
+}
