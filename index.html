@@ -136,6 +136,35 @@ window.getLocalDateISO = function(d = new Date()) {
   </script>
 </head>
 <body class="selection:bg-emerald-100 selection:text-emerald-900 min-h-screen flex bg-[var(--color-bg)]">
+<!-- LIVE DEMO STICKY ETSY BAR -->
+<div id="demoTopBar" class="sticky top-0 z-[9999] bg-[#23151B] text-white px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 border-b border-[#FA897B]/40 text-xs font-sans">
+  <div class="flex items-center space-x-2 min-w-0">
+    <span class="px-2 py-0.5 rounded-full bg-[#FA897B] text-white font-extrabold text-[10px] uppercase tracking-wider flex-shrink-0">Live Demo</span>
+    <span class="text-[#FCE7F3] truncate">Previewing sample data • Explore charts, Dark Mode &amp; all tabs freely!</span>
+  </div>
+  <a id="demoEtsyTopLink" href="https://www.etsy.com/listing/4632320787/2027-adhd-budget-planner-app-offline" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-[#86E3CE] hover:bg-[#6fd6bf] text-[#14362E] font-extrabold text-[11px] transition-all flex-shrink-0 no-underline shadow-sm">
+    🛒 Buy Full Lifetime Version on Etsy →
+  </a>
+</div>
+
+<!-- DEMO LOCK MODAL -->
+<div id="demoLockModal" class="hidden fixed inset-0 z-[10000] bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
+  <div class="bg-white dark:bg-[#1A1D24] border border-[#F2DDE4] dark:border-[#2D3342] rounded-2xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl">
+    <div class="w-12 h-12 rounded-2xl bg-[#FFE4E0] text-[#D45A48] flex items-center justify-center text-2xl mx-auto">🔒</div>
+    <h3 class="font-serif text-xl font-extrabold text-[#3D1428] dark:text-white">Unlock Full Offline Version</h3>
+    <p class="text-xs text-[#6E4E5F] dark:text-[#A6B0C2] leading-relaxed">
+      You are exploring the <strong>Live Demo</strong>. To add your own transactions, bills, goals, clear sample data (<em>Clean Slate</em>), or export JSON/CSV backups, grab the full lifetime planner on Etsy!
+    </p>
+    <div class="flex flex-col sm:flex-row gap-2 pt-1">
+      <a id="demoEtsyModalLink" href="https://www.etsy.com/listing/4632320787/2027-adhd-budget-planner-app-offline" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-[#FA897B] hover:bg-[#e57365] text-white font-extrabold text-xs no-underline transition-all">
+        🛒 Get Full Planner on Etsy →
+      </a>
+      <button type="button" onclick="document.getElementById('demoLockModal').classList.add('hidden')" class="py-2.5 px-4 rounded-xl bg-[#FFF5F7] dark:bg-[#232731] border border-[#F2DDE4] dark:border-[#2D3342] text-[#6E4E5F] dark:text-[#A6B0C2] font-bold text-xs cursor-pointer">
+        Keep Exploring
+      </button>
+    </div>
+  </div>
+</div>
 
   <!-- ================= LUXURY COLLAPSIBLE SIDEBAR ================= -->
   <!-- Mobile Overlay Backdrop -->
@@ -8467,13 +8496,52 @@ window.renderDashboardUpcomingBills = function() {
       }
     });
   </script>
+<script>
+(function() {
+  window.ETSY_LISTING_URL = "https://www.etsy.com/listing/4632320787/2027-adhd-budget-planner-app-offline";
+  window.openDemoLockModal = function() {
+    var m = document.getElementById('demoLockModal');
+    if (m) m.classList.remove('hidden');
+  };
+  document.addEventListener('DOMContentLoaded', function() {
+    var topL = document.getElementById('demoEtsyTopLink');
+    var modL = document.getElementById('demoEtsyModalLink');
+    if (topL) topL.href = window.ETSY_LISTING_URL;
+    if (modL) modL.href = window.ETSY_LISTING_URL;
+  });
+  // Allow browsing all modules, charts, Dark/Light Mode, Search & Period filters.
+  // Lock saving, editing, deleting, paying, uploading, resetting & exporting:
+  document.addEventListener('submit', function(e) {
+    if (e.target && e.target.tagName === 'FORM') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.openDemoLockModal();
+    }
+  }, true);
+
+  document.addEventListener('click', function(e) {
+    var el = e.target.closest('button, input[type="checkbox"]');
+    if (!el) return;
+    if (el.closest('#demoLockModal') || el.closest('#demoTopBar')) return;
+    var oc = (el.getAttribute('onclick') || '') + ' ' + (el.textContent || '');
+    if (/toggleBillPaid|delete|remove|resetToCleanSlate|loadRealisticDemoData|exportJSON|exportCSV|toggleSpendFreeDay|resolveThinkTwice|completeWeeklyReset|handleReceiptFiles|openAdd.*Modal|quickCreateFromSearch/i.test(oc) || (el.tagName === 'BUTTON' && /\bPay\b/i.test(el.textContent.trim()))) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.openDemoLockModal();
+    }
+  }, true);
+
+  window.resetToCleanSlate = function() { window.openDemoLockModal(); };
+  window.loadRealisticDemoData = function() { window.openDemoLockModal(); };
+  window.handleReceiptFiles = function() { window.openDemoLockModal(); };
+  if (window.SetupModule) {
+    window.SetupModule.exportJSON = function() { window.openDemoLockModal(); };
+    window.SetupModule.importJSON = function() { window.openDemoLockModal(); };
+  }
+  if (window.LedgerModule) {
+    window.LedgerModule.exportCSV = function() { window.openDemoLockModal(); };
+  }
+})();
+</script>
 </body>
 </html>
-
-
-
-
-
-
-
-
